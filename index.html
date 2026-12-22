@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadCraft — Wear Your Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f4f6f8',
+              100: '#e8ecf1',
+              500: '#334155',
+              900: '#0f172a',
+              accent: '#e11d48',
+              accentHover: '#be123c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbars */
+    .shirt-svg {
+      transition: fill 0.35s ease, transform 0.3s ease;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.12));
+    }
+    .product-card:hover .shirt-svg {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .drawer-transition {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="bg-slate-900 text-slate-100 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    🎉 Free Metro Manila shipping on orders over <span class="text-rose-400 font-semibold">₱1,500</span> • Cash on Delivery & GCash accepted
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-rose-600 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"></path>
+          </svg>
+        </div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">Thread<span class="text-rose-600">Craft</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#catalog" class="hover:text-slate-900 transition-colors">Shop</a>
+        <a href="#customizer" class="hover:text-slate-900 transition-colors flex items-center gap-1.5">
+          Customizer
+          <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-700 rounded-md">Live</span>
+        </a>
+        <a href="#how-it-works" class="hover:text-slate-900 transition-colors">How It Works</a>
+      </nav>
+
+      <!-- Cart Button & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-rose-500" aria-label="Open Shopping Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center shadow-sm transition-transform">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#catalog" class="block py-2 text-slate-700 hover:text-rose-600">Shop Collection</a>
+      <a href="#customizer" class="block py-2 text-slate-700 hover:text-rose-600">Live Customizer</a>
+      <a href="#how-it-works" class="block py-2 text-slate-700 hover:text-rose-600">How It Works</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-white border-b border-slate-200">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-50 via-slate-50 to-white pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            240 GSM Combed Cotton • Printed in Manila
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+            Everyday tees,<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-orange-500">crafted your way.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
+            Shop our heavyweight essentials or design a one-of-a-kind custom shirt in real time. Crisp prints, breathable cotton, delivered fast nationwide.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#catalog" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5 text-center">
+              Shop the Catalog
+            </a>
+            <a href="#customizer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold transition-all text-center">
+              Design Custom Tee
+            </a>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-6 pt-4 text-xs text-slate-500 font-medium">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              4.9/5 Rating (2.4k+ orders)
+            </div>
+            <div>• 2–4 Day PH Delivery</div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="relative flex justify-center items-center">
+          <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-rose-100/70 blur-3xl absolute"></div>
+          <div class="relative grid grid-cols-2 gap-4 sm:gap-6 max-w-md w-full">
+            <div class="bg-white p-4 rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+              <div class="aspect-square bg-slate-100 rounded-xl flex items-center justify-center p-4">
+                <svg class="w-full h-full shirt-svg" viewBox="0 0 200 200">
+                  <path d="M60 32 L78 24 C86 38 114 38 122 24 L140 32 L182 58 L164 92 L144 82 L144 176 L56 176 L56 82 L36 92 L18 58 Z" fill="#1e293b" stroke="rgba(0,0,0,0.08)" stroke-width="2" />
+                  <path d="M78 24 C86 44 114 44 122 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
+                  <text x="100" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="2">CRAFTED</text>
+                  <text x="100" y="118" text-anchor="middle" fill="#fb7185" font-family="Space Mono, monospace" font-weight="700" font-size="8" letter-spacing="1.5">EST. 2026</text>
+                </svg>
+              </div>
+              <p class="mt-3 text-xs font-bold text-slate-800">Obsidian Heavyweight</p>
+              <p class="text-xs text-slate-500">₱699</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 transform translate-y-6 rotate-3 hover:rotate-0 transition-transform duration-300">
+              <div class="aspect-square bg-rose-50/70 rounded-xl flex items-center justify-center p-4">
+                <svg class="w-full h-full shirt-svg" viewBox="0 0 200 200">
+                  <path d="M60 32 L78 24 C86 38 114 38 122 24 L140 32 L182 58 L164 92 L144 82 L144 176 L56 176 L56 82 L36 92 L18 58 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                  <path d="M78 24 C86 44 114 44 122 24" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+                  <circle cx="100" cy="98" r="18" fill="none" stroke="#e11d48" stroke-width="3" />
+                  <text x="100" y="102" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, serif" font-weight="700" font-size="13">TC</text>
+                </svg>
+              </div>
+              <p class="mt-3 text-xs font-bold text-slate-800">Chalk Boxy Tee</p>
+              <p class="text-xs text-slate-500">₱749</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Featured Collection</h2>
+        <p class="text-slate-600 mt-1.5">Pick your fit, preview colors live, and add straight to your bag.</p>
+      </div>
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button data-category="All" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-900 text-white transition-all">All</button>
+        <button data-category="Classic" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Classic</button>
+        <button data-category="Oversized" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Oversized</button>
+        <button data-category="Graphic" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Graphic</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Rendered dynamically by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Custom T-Shirt Order Builder -->
+  <section id="customizer" class="bg-slate-900 text-white py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider">Interactive Studio</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Custom T-Shirt Builder</h2>
+        <p class="text-slate-400 mt-2">Choose your silhouette, color, and typography. See your exact shirt update live before adding it to your cart.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start bg-slate-800/60 border border-slate-700/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+        <!-- Live Preview Stage -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center bg-slate-900/70 rounded-2xl p-6 sm:p-10 border border-slate-700/60 relative">
+          <div class="absolute top-4 left-4 flex items-center gap-2 text-xs text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Live Preview
+          </div>
+          <div class="absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700" id="custom-price-tag">₱699</div>
+
+          <svg id="custom-shirt-svg" class="w-full max-w-[340px] h-auto shirt-svg my-4" viewBox="0 0 240 240">
+            <!-- Base Shirt Path (updated via JS for Crew, Oversized, V-Neck) -->
+            <path id="custom-shirt-body" d="M72 36 L94 26 C104 44 136 44 146 26 L168 36 L220 68 L198 110 L174 96 L174 214 L66 214 L66 96 L42 110 L20 68 Z" fill="#f8fafc" stroke="rgba(15,23,42,0.18)" stroke-width="2" />
+            <!-- Collar Detail -->
+            <path id="custom-shirt-collar" d="M94 26 C104 52 136 52 146 26" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Subtle Fabric Shadow Lines -->
+            <path d="M66 96 L68 122" stroke="rgba(0,0,0,0.08)" stroke-width="2" stroke-linecap="round" />
+            <path d="M174 96 L172 122" stroke="rgba(0,0,0,0.08)" stroke-width="2" stroke-linecap="round" />
+            <!-- Live Custom Text -->
+            <text id="custom-shirt-text" x="120" y="122" text-anchor="middle" dominant-baseline="middle" fill="#0f172a" font-family="Inter, sans-serif" font-weight="800" font-size="18">YOUR TEXT</text>
+          </svg>
+
+          <p class="text-xs text-slate-400 text-center mt-2">
+            High-definition DTF printing • Centered chest placement (approx. 10" wide)
+          </p>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- 1. Style -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">1. Shirt Style</label>
+            <div class="grid grid-cols-3 gap-2.5" id="custom-style-options">
+              <button type="button" data-style="Crew Neck" data-price="699" class="style-btn py-2.5 px-3 rounded-xl text-sm font-semibold border border-rose-500 bg-rose-500/20 text-white transition-all">Crew Neck</button>
+              <button type="button" data-style="Oversized" data-price="799" class="style-btn py-2.5 px-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400 transition-all">Oversized</button>
+              <button type="button" data-style="V-Neck" data-price="729" class="style-btn py-2.5 px-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400 transition-all">V-Neck</button>
+            </div>
+          </div>
+
+          <!-- 2. Shirt Color -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Shirt Color</label>
+              <span id="custom-color-name" class="text-xs font-medium text-slate-200">White</span>
+            </div>
+            <div class="flex flex-wrap gap-3" id="custom-color-swatches">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 3. Custom Text -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="custom-text-input" class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Custom Text</label>
+              <span class="text-xs text-slate-400"><span id="char-count">9</span>/18 chars</span>
+            </div>
+            <input id="custom-text-input" type="text" maxlength="18" value="YOUR TEXT" placeholder="Type your slogan or name..."
+              class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium" />
+          </div>
+
+          <!-- 4. Text Color & Font -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">4. Text Color</label>
+              <div class="flex items-center gap-2.5" id="custom-text-colors">
+                <button type="button" data-color="#0f172a" class="text-color-btn w-8 h-8 rounded-full bg-slate-900 ring-2 ring-offset-2 ring-offset-slate-800 ring-white border border-slate-500" aria-label="Black text"></button>
+                <button type="button" data-color="#ffffff" class="text-color-btn w-8 h-8 rounded-full bg-white border border-slate-400" aria-label="White text"></button>
+                <button type="button" data-color="#e11d48" class="text-color-btn w-8 h-8 rounded-full bg-rose-600 border border-rose-400" aria-label="Rose text"></button>
+                <button type="button" data-color="#f59e0b" class="text-color-btn w-8 h-8 rounded-full bg-amber-500 border border-amber-300" aria-label="Gold text"></button>
+                <button type="button" data-color="#38bdf8" class="text-color-btn w-8 h-8 rounded-full bg-sky-400 border border-sky-200" aria-label="Sky text"></button>
+              </div>
+            </div>
+            <div>
+              <label for="custom-font-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">5. Font Style</label>
+              <select id="custom-font-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="Inter, sans-serif">Modern Sans (Bold)</option>
+                <option value="'Playfair Display', serif">Classic Serif</option>
+                <option value="'Space Mono', monospace">Streetwear Mono</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 6. Size & Quantity -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-size-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">6. Size</label>
+              <select id="custom-size-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="XS">XS (Chest 18")</option>
+                <option value="S">S (Chest 19")</option>
+                <option value="M" selected>M (Chest 20")</option>
+                <option value="L">L (Chest 21")</option>
+                <option value="XL">XL (Chest 22")</option>
+                <option value="XXL">XXL (Chest 23")</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">7. Quantity</label>
+              <div class="flex items-center bg-slate-900 border border-slate-600 rounded-xl overflow-hidden">
+                <button type="button" id="custom-qty-minus" class="px-4 py-2.5 text-lg font-bold text-slate-300 hover:bg-slate-800">−</button>
+                <input id="custom-qty-input" type="number" min="1" max="50" value="1" class="w-full text-center bg-transparent text-white font-semibold focus:outline-none" readonly />
+                <button type="button" id="custom-qty-plus" class="px-4 py-2.5 text-lg font-bold text-slate-300 hover:bg-slate-800">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Custom Tee Button -->
+          <button id="add-custom-to-cart" class="w-full py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-base shadow-lg shadow-rose-600/25 transition-all flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Add Custom Shirt to Cart — <span id="custom-btn-total">₱699</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">How ThreadCraft Works</h2>
+      <p class="text-slate-600 mt-2">From blank cotton to your doorstep in three simple steps.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+        <h3 class="text-lg font-bold text-slate-900">Pick or Customize</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Browse our curated graphic and heavyweight tees, or jump into the live customizer to add your own text and style.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-slate-900 text-white font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+        <h3 class="text-lg font-bold text-slate-900">Crafted to Order</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Every order is printed with fade-resistant DTF ink on pre-shrunk 240 GSM combed cotton and quality-checked in Quezon City.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+        <h3 class="text-lg font-bold text-slate-900">Fast PH Delivery</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Pay via Cash on Delivery, GCash, or Card. Receive your parcel in 2–4 days within Metro Manila or 4–7 days provincial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="font-bold text-slate-900">Thread<span class="text-rose-600">Craft</span> Studio PH</div>
+      <div>© 2026 ThreadCraft. Demo storefront ready for live ordering.</div>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full drawer-transition flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Your Cart</h3>
+        <p class="text-xs text-slate-500"><span id="drawer-item-count">0</span> item(s) selected</p>
+      </div>
+      <button id="close-cart-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-2.5 bg-slate-50 border-b border-slate-200 text-xs">
+      <div id="shipping-promo-text" class="text-slate-700 font-medium mb-1.5">Add ₱1,500 more for free shipping!</div>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-rose-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Empty state or items rendered by JS -->
+    </div>
+
+    <!-- Cart Summary Footer -->
+    <div class="border-t border-slate-200 px-6 py-5 bg-slate-50 space-y-3">
+      <div class="flex justify-between text-sm text-slate-600">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="font-semibold text-slate-900">₱0</span>
+      </div>
+      <div class="flex justify-between text-sm text-slate-600">
+        <span>Shipping Fee</span>
+        <span id="cart-shipping" class="font-semibold text-slate-900">₱0</span>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+        <span>Total</span>
+        <span id="cart-total">₱0</span>
+      </div>
+      <button id="checkout-btn" disabled class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold transition-all shadow-md">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden animate-pop my-auto">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-lg font-extrabold text-slate-900">Checkout</h3>
+        <button id="close-checkout-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="grid md:grid-cols-12">
+        <!-- Customer Details -->
+        <div class="md:col-span-7 p-6 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Shipping Information</h4>
+
+          <div>
+            <label for="cust-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="cust-name" type="text" required placeholder="Juan Dela Cruz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cust-email" class="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+              <input id="cust-email" type="email" required placeholder="juan@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            </div>
+            <div>
+              <label for="cust-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+              <input id="cust-phone" type="tel" required placeholder="0917 123 4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cust-address" class="block text-xs font-semibold text-slate-700 mb-1">Complete Shipping Address *</label>
+            <textarea id="cust-address" rows="2" required placeholder="Unit/House No., Street, Barangay, City, Province" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">Payment Method *</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="Cash on Delivery" checked class="peer sr-only" />
+                <div class="p-2.5 text-center rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 transition-all">COD</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="GCash" class="peer sr-only" />
+                <div class="p-2.5 text-center rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 transition-all">GCash</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="Credit/Debit Card" class="peer sr-only" />
+                <div class="p-2.5 text-center rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 transition-all">Card</div>
+              </label>
+            </div>
+          </div>
+
+          <p id="checkout-error" class="hidden text-xs font-semibold text-rose-600"></p>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="md:col-span-5 bg-slate-50 border-t md:border-t-0 md:border-l border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Order Summary</h4>
+            <div id="checkout-summary-items" class="space-y-2.5 max-h-48 overflow-y-auto pr-1 text-xs mb-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-200 text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span>Subtotal</span>
+              <span id="co-subtotal" class="font-semibold text-slate-900">₱0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Shipping</span>
+              <span id="co-shipping" class="font-semibold text-slate-900">₱0</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Total Due</span>
+              <span id="co-total">₱0</span>
+            </div>
+            <button type="submit" class="w-full mt-4 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold shadow-lg shadow-rose-600/20 transition-all">
+              Place Order Now
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Receipt Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 text-center animate-pop">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900">Order Confirmed!</h3>
+      <p class="text-sm text-slate-600 mt-1">Thank you for ordering with ThreadCraft.</p>
+
+      <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Order ID</span>
+          <span id="receipt-order-id" class="font-mono font-bold text-slate-900">TC-000000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Customer</span>
+          <span id="receipt-name" class="font-semibold text-slate-900">—</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Payment</span>
+          <span id="receipt-payment" class="font-semibold text-slate-900">—</span>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-slate-200 text-sm">
+          <span class="font-bold text-slate-700">Total Paid / Due</span>
+          <span id="receipt-total" class="font-extrabold text-rose-600">₱0</span>
+        </div>
+      </div>
+
+      <button id="close-receipt-btn" class="w-full mt-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-all">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-semibold">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Added to cart!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE
+    // =========================================================================
+    const FREE_SHIPPING_THRESHOLD = 1500;
+    const STANDARD_SHIPPING_FEE = 120;
+    const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+    const SHIRT_COLORS = [
+      { name: 'White', hex: '#f8fafc', textDefault: '#0f172a' },
+      { name: 'Jet Black', hex: '#18181b', textDefault: '#ffffff' },
+      { name: 'Navy', hex: '#1e3a8a', textDefault: '#ffffff' },
+      { name: 'Sage Green', hex: '#6b7f6e', textDefault: '#ffffff' },
+      { name: 'Burgundy', hex: '#881337', textDefault: '#ffffff' },
+      { name: 'Sand', hex: '#d6c7b2', textDefault: '#1e293b' },
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'tc-01',
+        name: 'Everyday Classic Tee',
+        category: 'Classic',
+        price: 599,
+        description: 'Breathable 220 GSM cotton tailored for a clean everyday fit.',
+        colors: [
+          { name: 'White', hex: '#f8fafc' },
+          { name: 'Jet Black', hex: '#18181b' },
+          { name: 'Navy', hex: '#1e3a8a' },
+          { name: 'Sand', hex: '#d6c7b2' },
+        ],
+        graphic: { type: 'minimal', label: 'TC' }
+      },
+      {
+        id: 'tc-02',
+        name: 'Studio Oversized Heavy',
+        category: 'Oversized',
+        price: 749,
+        description: 'Dropped shoulders with a boxy silhouette in 240 GSM jersey.',
+        colors: [
+          { name: 'Slate', hex: '#475569' },
+          { name: 'Sage Green', hex: '#6b7f6e' },
+          { name: 'Jet Black', hex: '#18181b' },
+          { name: 'White', hex: '#f8fafc' },
+        ],
+        graphic: { type: 'none' }
+      },
+      {
+        id: 'tc-03',
+        name: 'Manila Sunset Graphic',
+        category: 'Graphic',
+        price: 799,
+        description: 'Retro horizon line art printed with crisp soft-touch DTF.',
+        colors: [
+          { name: 'Jet Black', hex: '#18181b' },
+          { name: 'White', hex: '#f8fafc' },
+          { name: 'Burgundy', hex: '#881337' },
+        ],
+        graphic: { type: 'badge', title: 'MANILA', sub: 'SUNSET CLUB' }
+      },
+      {
+        id: 'tc-04',
+        name: 'Heritage V-Neck Essential',
+        category: 'Classic',
+        price: 649,
+        description: 'Reinforced ribbed V-collar that keeps its shape wash after wash.',
+        colors: [
+          { name: 'Navy', hex: '#1e3a8a' },
+          { name: 'White', hex: '#f8fafc' },
+          { name: 'Jet Black', hex: '#18181b' },
+        ],
+        graphic: { type: 'none' }
+      },
+      {
+        id: 'tc-05',
+        name: 'Boxy Streetwear Blank',
+        category: 'Oversized',
+        price: 729,
+        description: 'Relaxed mock-neck collar for effortless layered street looks.',
+        colors: [
+          { name: 'Sand', hex: '#d6c7b2' },
+          { name: 'Burgundy', hex: '#881337' },
+          { name: 'Jet Black', hex: '#18181b' },
+        ],
+        graphic: { type: 'minimal', label: '05' }
+      },
+      {
+        id: 'tc-06',
+        name: 'Crafted Type Graphic',
+        category: 'Graphic',
+        price: 829,
+        description: 'Bold minimalist typographic print inspired by modern studio wear.',
+        colors: [
+          { name: 'White', hex: '#f8fafc' },
+          { name: 'Jet Black', hex: '#18181b' },
+          { name: 'Sage Green', hex: '#6b7f6e' },
+        ],
+        graphic: { type: 'wordmark', title: 'CRAFTED', sub: 'BY HAND • 2026' }
+      },
+    ];
+
+    // Track per-product UI selections
+    const productSelections = {};
+    PRODUCTS.forEach(p => {
+      productSelections[p.id] = {
+        color: p.colors[0],
+        size: 'M'
+      };
+    });
+
+    // Cart state (persisted in localStorage)
+    let cart = JSON.parse(localStorage.getItem('threadcraft_cart') || '[]');
+    let activeCategory = 'All';
+
+    // Customizer state
+    const customState = {
+      style: 'Crew Neck',
+      price: 699,
+      color: SHIRT_COLORS[0],
+      text: 'YOUR TEXT',
+      textColor: '#0f172a',
+      font: 'Inter, sans-serif',
+      size: 'M',
+      qty: 1
+    };
+
+    // Format PHP currency
+    const fmtPHP = (amount) => '₱' + Number(amount).toLocaleString('en-PH');
+
+    // Helper: Is a hex color light? (for contrast)
+    function isLightColor(hex) {
+      const c = hex.substring(1);
+      const rgb = parseInt(c, 16);
+      const r = (rgb >> 16) & 0xff;
+      const g = (rgb >> 8) & 0xff;
+      const b = rgb & 0xff;
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+    }
+
+    // Build SVG markup for a product card or thumbnail
+    function buildShirtSVG(colorHex, graphic = { type: 'none' }, style = 'Crew Neck', customText = '', textColor = '#0f172a', font = 'Inter, sans-serif') {
+      const stroke = isLightColor(colorHex) ? '#cbd5e1' : 'rgba(255,255,255,0.18)';
+      const collarStroke = isLightColor(colorHex) ? '#94a3b8' : 'rgba(255,255,255,0.28)';
+      const ink = isLightColor(colorHex) ? '#0f172a' : '#f8fafc';
+
+      // Silhouette path based on style
+      let bodyPath = 'M60 32 L78 24 C86 38 114 38 122 24 L140 32 L182 58 L164 92 L144 82 L144 176 L56 176 L56 82 L36 92 L18 58 Z';
+      let collarPath = 'M78 24 C86 44 114 44 122 24';
+
+      if (style === 'Oversized') {
+        bodyPath = 'M54 30 L76 22 C86 36 114 36 124 22 L146 30 L190 64 L168 106 L148 92 L148 180 L52 180 L52 92 L32 106 L10 64 Z';
+      } else if (style === 'V-Neck') {
+        collarPath = 'M78 24 L100 54 L122 24';
+      }
+
+      let graphicSVG = '';
+      if (customText) {
+        const safeText = customText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        graphicSVG = `<text x="100" y="102" text-anchor="middle" dominant-baseline="middle" fill="${textColor}" font-family="${font}" font-weight="800" font-size="14">${safeText}</text>`;
+      } else if (graphic.type === 'minimal') {
+        graphicSVG = `<text x="122" y="74" text-anchor="middle" fill="${ink}" font-family="Inter, sans-serif" font-weight="800" font-size="10" opacity="0.85">${graphic.label}</text>`;
+      } else if (graphic.type === 'badge') {
+        graphicSVG = `
+          <circle cx="100" cy="96" r="22" fill="none" stroke="${ink}" stroke-width="2.5" opacity="0.85" />
+          <path d="M81 101 Q100 88 119 101" fill="none" stroke="#e11d48" stroke-width="2.5" />
+          <text x="100" y="94" text-anchor="middle" fill="${ink}" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1">${graphic.title}</text>
+          <text x="100" y="109" text-anchor="middle" fill="${ink}" font-family="Space Mono, monospace" font-size="5" opacity="0.75">${graphic.sub}</text>
+        `;
+      } else if (graphic.type === 'wordmark') {
+        graphicSVG = `
+          <text x="100" y="96" text-anchor="middle" fill="${ink}" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="1.5">${graphic.title}</text>
+          <text x="100" y="110" text-anchor="middle" fill="#e11d48" font-family="Space Mono, monospace" font-weight="700" font-size="6">${graphic.sub}</text>
+        `;
+      }
+
+      return `
+        <svg class="w-full h-full shirt-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <path d="${bodyPath}" fill="${colorHex}" stroke="${stroke}" stroke-width="2" />
+          <path d="${collarPath}" fill="none" stroke="${collarStroke}" stroke-width="2.8" stroke-linecap="round" />
+          ${graphicSVG}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // RENDER CATALOG
+    // =========================================================================
+    function renderCatalog() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(product => {
+        const sel = productSelections[product.id];
+        return `
+          <article class="product-card bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Visual Preview -->
+            <div class="relative bg-slate-100/80 aspect-[4/3] p-6 flex items-center justify-center">
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-slate-700 border border-slate-200/80">${product.category}</span>
+              <div class="w-full h-full max-w-[190px]" id="preview-${product.id}">
+                ${buildShirtSVG(sel.color.hex, product.graphic, product.category === 'Oversized' ? 'Oversized' : 'Crew Neck')}
+              </div>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-lg text-slate-900 leading-snug">${product.name}</h3>
+                <span class="font-extrabold text-lg text-slate-900 shrink-0">${fmtPHP(product.price)}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${product.description}</p>
+
+              <!-- Color Swatches -->
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+                  <span class="font-semibold uppercase tracking-wider">Color</span>
+                  <span id="color-label-${product.id}" class="font-medium text-slate-700">${sel.color.name}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${product.colors.map((c, idx) => `
+                    <button type="button"
+                      onclick="selectProductColor('${product.id}', ${idx})"
+                      title="${c.name}"
+                      class="w-6 h-6 rounded-full border border-slate-300 transition-transform hover:scale-110 ${sel.color.name === c.name ? 'ring-2 ring-offset-2 ring-slate-900' : ''}"
+                      style="background-color: ${c.hex}"></button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Size Selector Pills -->
+              <div class="mt-4">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Size</span>
+                <div class="grid grid-cols-6 gap-1">
+                  ${SIZES.map(sz => `
+                    <button type="button"
+                      onclick="selectProductSize('${product.id}', '${sz}')"
+                      class="py-1.5 rounded-lg text-[11px] font-bold border transition-all ${sel.size === sz ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">${sz}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Add to Cart -->
+              <button type="button" onclick="addProductToCart('${product.id}')"
+                class="mt-5 w-full py-3 rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Add to Cart
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.selectProductColor = (productId, colorIdx) => {
+      const product = PRODUCTS.find(p => p.id === productId);
+      productSelections[productId].color = product.colors[colorIdx];
+      renderCatalog();
+    };
+
+    window.selectProductSize = (productId, size) => {
+      productSelections[productId].size = size;
+      renderCatalog();
+    };
+
+    window.addProductToCart = (productId) => {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const sel = productSelections[productId];
+      const cartKey = `${product.id}-${sel.color.name}-${sel.size}`;
+
+      const existing = cart.find(item => item.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          name: product.name,
+          price: product.price,
+          colorName: sel.color.name,
+          colorHex: sel.color.hex,
+          size: sel.size,
+          style: product.category === 'Oversized' ? 'Oversized' : 'Crew Neck',
+          graphic: product.graphic,
+          customText: '',
+          qty: 1
+        });
+      }
+      saveAndRenderCart();
+      showToast(`${product.name} (${sel.size}) added to cart!`);
+    };
+
+    // Category filter click handling
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.className = 'filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all';
+        });
+        btn.className = 'filter-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-900 text-white transition-all';
+        renderCatalog();
+      });
+    });
+
+    // =========================================================================
+    // CUSTOM T-SHIRT BUILDER
+    // =========================================================================
+    function initCustomizer() {
+      const swatchContainer = document.getElementById('custom-color-swatches');
+      swatchContainer.innerHTML = SHIRT_COLORS.map((c, i) => `
+        <button type="button" data-idx="${i}" title="${c.name}"
+          class="custom-swatch w-9 h-9 rounded-full border border-slate-400 transition-transform hover:scale-110 ${i === 0 ? 'ring-2 ring-offset-2 ring-offset-slate-800 ring-rose-500' : ''}"
+          style="background-color: ${c.hex}"></button>
+      `).join('');
+
+      swatchContainer.querySelectorAll('.custom-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          customState.color = SHIRT_COLORS[idx];
+          document.getElementById('custom-color-name').textContent = customState.color.name;
+          swatchContainer.querySelectorAll('.custom-swatch').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-slate-800', 'ring-rose-500'));
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-slate-800', 'ring-rose-500');
+          updateCustomPreview();
+        });
+      });
+
+      // Style buttons
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          customState.style = btn.dataset.style;
+          customState.price = Number(btn.dataset.price);
+          document.querySelectorAll('.style-btn').forEach(b => {
+            b.className = 'style-btn py-2.5 px-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400 transition-all';
+          });
+          btn.className = 'style-btn py-2.5 px-3 rounded-xl text-sm font-semibold border border-rose-500 bg-rose-500/20 text-white transition-all';
+          updateCustomPreview();
+        });
+      });
+
+      // Custom text input
+      const textInput = document.getElementById('custom-text-input');
+      textInput.addEventListener('input', (e) => {
+        customState.text = e.target.value;
+        document.getElementById('char-count').textContent = e.target.value.length;
+        updateCustomPreview();
+      });
+
+      // Text colors
+      document.querySelectorAll('.text-color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          customState.textColor = btn.dataset.color;
+          document.querySelectorAll('.text-color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-slate-800', 'ring-white'));
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-slate-800', 'ring-white');
+          updateCustomPreview();
+        });
+      });
+
+      // Font & Size selects
+      document.getElementById('custom-font-select').addEventListener('change', (e) => {
+        customState.font = e.target.value;
+        updateCustomPreview();
+      });
+      document.getElementById('custom-size-select').addEventListener('change', (e) => {
+        customState.size = e.target.value;
+      });
+
+      // Quantity buttons
+      const qtyInput = document.getElementById('custom-qty-input');
+      document.getElementById('custom-qty-minus').addEventListener('click', () => {
+        if (customState.qty > 1) {
+          customState.qty--;
+          qtyInput.value = customState.qty;
+          updateCustomPreview();
+        }
+      });
+      document.getElementById('custom-qty-plus').addEventListener('click', () => {
+        if (customState.qty < 50) {
+          customState.qty++;
+          qtyInput.value = customState.qty;
+          updateCustomPreview();
+        }
+      });
+
+      // Add custom shirt to cart
+      document.getElementById('add-custom-to-cart').addEventListener('click', () => {
+        const cleanText = customState.text.trim() || 'Blank';
+        const cartKey = `custom-${customState.style}-${customState.color.name}-${customState.size}-${cleanText}-${customState.textColor}-${customState.font}`;
+        const existing = cart.find(item => item.key === cartKey);
+
+        if (existing) {
+          existing.qty += customState.qty;
+        } else {
+          cart.push({
+            key: cartKey,
+            name: `Custom ${customState.style} Tee`,
+            price: customState.price,
+            colorName: customState.color.name,
+            colorHex: customState.color.hex,
+            size: customState.size,
+            style: customState.style,
+            graphic: { type: 'none' },
+            customText: cleanText === 'Blank' ? '' : cleanText,
+            textColor: customState.textColor,
+            font: customState.font,
+            qty: customState.qty
+          });
+        }
+
+        saveAndRenderCart();
+        showToast(`Added ${customState.qty}× Custom Tee to cart!`);
+        openCart();
+      });
+
+      updateCustomPreview();
+    }
+
+    function updateCustomPreview() {
+      const body = document.getElementById('custom-shirt-body');
+      const collar = document.getElementById('custom-shirt-collar');
+      const textEl = document.getElementById('custom-shirt-text');
+
+      if (customState.style === 'Oversized') {
+        body.setAttribute('d', 'M64 34 L90 24 C102 42 138 42 150 24 L176 34 L228 74 L204 126 L178 108 L178 220 L62 220 L62 108 L36 126 L12 74 Z');
+        collar.setAttribute('d', 'M90 24 C102 48 138 48 150 24');
+      } else if (customState.style === 'V-Neck') {
+        body.setAttribute('d', 'M72 36 L94 26 L120 62 L146 26 L168 36 L220 68 L198 110 L174 96 L174 214 L66 214 L66 96 L42 110 L20 68 Z');
+        collar.setAttribute('d', 'M94 26 L120 62 L146 26');
+      } else {
+        body.setAttribute('d', 'M72 36 L94 26 C104 44 136 44 146 26 L168 36 L220 68 L198 110 L174 96 L174 214 L66 214 L66 96 L42 110 L20 68 Z');
+        collar.setAttribute('d', 'M94 26 C104 52 136 52 146 26');
+      }
+
+      body.setAttribute('fill', customState.color.hex);
+      collar.setAttribute('stroke', isLightColor(customState.color.hex) ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.28)');
+
+      textEl.textContent = customState.text || '';
+      textEl.setAttribute('fill', customState.textColor);
+      textEl.setAttribute('font-family', customState.font);
+      // Scale font slightly if text is long
+      textEl.setAttribute('font-size', customState.text.length > 12 ? '13.5' : '18');
+
+      document.getElementById('custom-price-tag').textContent = fmtPHP(customState.price);
+      document.getElementById('custom-btn-total').textContent = fmtPHP(customState.price * customState.qty);
+    }
+
+    // =========================================================================
+    // CART DRAWER LOGIC
+    // =========================================================================
+    function getTotals() {
